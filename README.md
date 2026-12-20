@@ -27,6 +27,8 @@ import org.rrgames.math.statistics.Average;
 Double avg = Average.get(10.0, 20.0, 30.0, 40.0);
 System.out.println(avg); // Output: 25.0
 ```
+`Average.get(...)` and `Median.get(...)` require at least one non-null value. The median sorts a copy, so the input array is left unchanged.
+
 #### 2. Median
 Calculates the median (middle value) of a given set of numbers. If the dataset has an even number of elements, it automatically computes the average of the two central values.
 ```Java
@@ -41,6 +43,7 @@ System.out.println(medOdd); // Output: 20.0
 Double medEven = Median.get(10.0, 20.0, 30.0, 40.0);
 System.out.println(medEven); // Output: 25.0
 ```
+
 #### 3. Percentiles
 
 The `Percentile` class provides utility methods to work with percentages. It allows you to calculate what percentage a fraction represents, find an absolute value based on a percentage, or determine the original total maximum value.
@@ -97,7 +100,7 @@ System.out.println(triangle.getPerimeterFormula());
 ```
 ### 5. Shape Calculations
 
-Calculations are processed dynamically via the ObjectArea and ObjectOutline utilities by passing variable mappings.
+Calculations are provided by `ObjectArea` and `ObjectOutline`. Supply dimensions in a map using the names shown by each shape. Dimensions must be finite and non-negative; triangle sides must form a non-degenerate triangle.
 ```Java
 
 import org.rrgames.math.geometry.GeometricalObject;
@@ -115,6 +118,7 @@ System.out.println(area);
 double perimeter = ObjectOutline.calculate(triangle, vars);
 System.out.println(perimeter);
 ```
+The triangle area uses Heron's formula, so `a`, `b`, and `c` are the three side lengths. For a 3-4-5 triangle, the area is 6.0 and the perimeter is 12.0.
 ## Physics (Dynamics)
 
 The dynamics module covers classical mechanics, allowing developers to calculate linear velocity, distance, time, mass, and momentum. It automatically provides inverse functions for all core equations.
